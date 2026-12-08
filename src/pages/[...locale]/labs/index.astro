@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import LabCard from '../../../components/LabCard.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { copy } from '../../../i18n/copy';
+import { getLocalePaths, type Locale } from '../../../i18n/routing';
+
+export const getStaticPaths = getLocalePaths;
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { labs, navigation } = copy[locale];
+const entries = (
+	await getCollection('labs', ({ id, data }) => id.startsWith(`${locale}/`) && !data.draft)
+).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+---
+
+<BaseLayout locale={locale} title={navigation.labs} description={labs.description}>
+	<section class="page-section">
+		<div class="container">
+			<p class="eyebrow">{navigation.labs}</p>
+			<h1>{labs.heading}</h1>
+			<p class="lede">{labs.intro}</p>
+		</div>
+	</section>
+
+	<section class="page-section" aria-labelledby="projects-title">
+		<div class="container">
+			<h2 id="projects-title">{labs.projects}</h2>
+			<div class="grid">
+				{entries.map((entry) => (
+					<LabCard entry={entry} locale={locale} />
+				))}
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	h1 {
+		max-width: 14ch;
+	}
+</style>

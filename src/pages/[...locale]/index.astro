@@ -1,21 +1,33 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../config';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../config';
+import { copy } from '../../i18n/copy';
+import { getLocalePaths, type Locale } from '../../i18n/routing';
+
+export const getStaticPaths = getLocalePaths;
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { home, navigation, site } = copy[locale];
 ---
 
-<BaseLayout>
+<BaseLayout locale={locale}>
 	<section class="hero page-section">
 		<div class="container">
-			<p class="eyebrow">Software architecture / .NET / Engineering leadership</p>
+			<p class="eyebrow">{home.eyebrow}</p>
 			<h1>{siteConfig.name}</h1>
-			<p class="role">{siteConfig.title}</p>
-			<p class="statement">{siteConfig.description}</p>
-			<div class="link-row" aria-label="Featured links">
-				<a class="text-link" href="/case-studies/">
-					Case studies
+			<p class="role">{site.role}</p>
+			<p class="statement">{site.description}</p>
+			<div class="link-row" aria-label={home.featuredLinks}>
+				<a class="text-link" href={getRelativeLocaleUrl(locale, '/case-studies/')}>
+					{navigation.caseStudies}
 				</a>
-				<a class="text-link" href="/labs/">
-					Labs
+				<a class="text-link" href={getRelativeLocaleUrl(locale, '/labs/')}>
+					{navigation.labs}
 				</a>
 				<a class="text-link" href={siteConfig.social.github}>
 					GitHub
@@ -29,18 +41,13 @@ import { siteConfig } from '../config';
 
 	<section class="page-section" aria-labelledby="introduction-title">
 		<div class="container intro-grid">
-			<h2 id="introduction-title">What my role actually involves.</h2>
+			<h2 id="introduction-title">{home.introTitle}</h2>
 			<div class="content">
-				<p>
-					On a typical week, I may review a design, trace a production failure, write C#, work
-					through an integration contract, or help a team decide what not to build.
-				</p>
-				<p>
-					Most of that work is in enterprise software: .NET systems, cloud infrastructure,
-					integrations, platform modernization, and practical uses of AI in business processes.
-				</p>
-				<a class="text-link" href="/about/">
-					More about how I work
+				{home.intro.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+				<a class="text-link" href={getRelativeLocaleUrl(locale, '/about/')}>
+					{home.aboutLink}
 				</a>
 			</div>
 		</div>

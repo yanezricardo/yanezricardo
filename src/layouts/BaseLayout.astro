@@ -1,31 +1,36 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { siteConfig } from '../config';
+import { copy } from '../i18n/copy';
+import { locales, type Locale } from '../i18n/routing';
 import '../styles/global.css';
 
 interface Props {
+	locale: Locale;
 	title?: string;
 	description?: string;
-	canonicalPath?: string;
+	availableLocales?: readonly Locale[];
 	type?: 'website' | 'article';
 }
 
-const {
-	title,
-	description = siteConfig.description,
-	canonicalPath = Astro.url.pathname,
-	type = 'website',
-} = Astro.props;
-const pageTitle = title
-	? `${title} — ${siteConfig.name}`
-	: `${siteConfig.name} — Software Architect`;
-const canonicalUrl = new URL(canonicalPath, siteConfig.url);
+const { locale, title, availableLocales = locales, type = 'website' } = Astro.props;
+const { site, navigation } = copy[locale];
+const { description = site.description } = Astro.props;
+const pageTitle = title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — ${site.title}`;
+const currentPath = Astro.url.pathname;
+const route = locale === 'es' ? currentPath.slice('/es'.length) : currentPath;
+const languageLinks = availableLocales.map((language) => ({
+	language,
+	href: getRelativeLocaleUrl(language, route),
+}));
+const canonicalUrl = new URL(getRelativeLocaleUrl(locale, route), siteConfig.url);
 const socialImageUrl = new URL('/og.png', siteConfig.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
@@ -34,6 +39,10 @@ const socialImageUrl = new URL('/og.png', siteConfig.url);
 		<meta name="theme-color" content="#101417" media="(prefers-color-scheme: dark)" />
 		<meta name="theme-color" content="#f6f3ed" media="(prefers-color-scheme: light)" />
 		<link rel="canonical" href={canonicalUrl} />
+		{languageLinks.length > 1 &&
+			languageLinks.map(({ language, href }) => (
+				<link rel="alternate" hreflang={language} href={new URL(href, siteConfig.url)} />
+			))}
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<meta property="og:type" content={type} />
@@ -44,7 +53,7 @@ const socialImageUrl = new URL('/og.png', siteConfig.url);
 		<meta property="og:image" content={socialImageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.title}`} />
+		<meta property="og:image:alt" content={`${siteConfig.name} — ${site.role}`} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={description} />
@@ -53,9 +62,9 @@ const socialImageUrl = new URL('/og.png', siteConfig.url);
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">
-			Skip to content
+			{navigation.skip}
 		</a>
-		<Header />
+		<Header locale={locale} languageLinks={languageLinks} />
 		<main id="main-content">
 			<slot />
 		</main>

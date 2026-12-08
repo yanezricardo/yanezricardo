@@ -1,21 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import TagList from './TagList.astro';
+import { copy } from '../i18n/copy';
+import { getEntrySlug, type Locale } from '../i18n/routing';
 
 interface Props {
 	entry: CollectionEntry<'caseStudies'>;
+	locale: Locale;
 }
 
-const { entry } = Astro.props;
+const { entry, locale } = Astro.props;
+const { caseStudies } = copy[locale];
 ---
 
 <article class="card">
-	<p class="card-meta">Case study</p>
+	<p class="card-meta">{caseStudies.label}</p>
 	<h3>{entry.data.title}</h3>
 	<p>{entry.data.description}</p>
-	<TagList tags={entry.data.tags} />
-	<a class="text-link" href={`/case-studies/${entry.id}/`}>
-		Read the case study
+	<TagList tags={entry.data.tags} locale={locale} />
+	<a
+		class="text-link"
+		href={getRelativeLocaleUrl(locale, `/case-studies/${getEntrySlug(entry.id)}/`)}
+	>
+		{caseStudies.read}
 	</a>
 </article>
 

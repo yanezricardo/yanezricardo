@@ -1,14 +1,48 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Navigation from './Navigation.astro';
 import { siteConfig } from '../config';
+import { copy } from '../i18n/copy';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+	languageLinks: { language: Locale; href: string }[];
+}
+
+const { locale, languageLinks } = Astro.props;
+const { navigation } = copy[locale];
+const languageNames = { en: 'English', es: 'Español' };
 ---
 
 <header class="site-header">
 	<div class="container header-inner">
-		<a class="wordmark" href="/" aria-label={`${siteConfig.name}, home`}>
+		<a
+			class="wordmark"
+			href={getRelativeLocaleUrl(locale)}
+			aria-label={`${siteConfig.name}, ${navigation.home}`}
+		>
 			<span aria-hidden="true">RY</span>
 			<span>{siteConfig.name}</span>
 		</a>
-		<Navigation />
+		<Navigation locale={locale} />
+		{languageLinks.length > 1 && (
+			<nav class="language-switcher" aria-label={navigation.language}>
+				{languageLinks.map(({ language, href }, index) => (
+					<>
+						{index > 0 && <span aria-hidden="true">|</span>}
+						<a
+							href={href}
+							lang={language}
+							hreflang={language}
+							aria-label={languageNames[language]}
+							aria-current={locale === language ? 'page' : undefined}
+						>
+							{language.toUpperCase()}
+						</a>
+					</>
+				))}
+			</nav>
+		)}
 	</div>
 </header>
