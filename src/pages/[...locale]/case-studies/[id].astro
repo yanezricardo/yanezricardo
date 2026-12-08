@@ -53,7 +53,7 @@ const { Content } = await render(entry);
 				</a>
 				<p class="eyebrow">{caseStudies.label}</p>
 				<h1>{entry.data.title}</h1>
-				<p class="lede">{entry.data.description}</p>
+				<p class="lede">{entry.data.outcome ?? entry.data.description}</p>
 				<TagList tags={entry.data.tags} locale={locale} />
 			</div>
 		</header>

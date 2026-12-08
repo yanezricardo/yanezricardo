@@ -1,6 +1,7 @@
 ---
 title: Cómo separé la actualización de datos de la API
 description: Pasé de ejecutar una aplicación de consola a un pipeline asíncrono y auditable con outbox transaccional, workers en contenedores y recuperación ante fallas.
+outcome: Lideré el diseño que permitió a usuarios autorizados iniciar una actualización de datos y seguir su avance sin pedir ayuda a ingeniería. La API recibía la solicitud y un worker separado ejecutaba el trabajo.
 status: published
 tags:
   - Arquitectura en la nube

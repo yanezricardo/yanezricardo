@@ -1,6 +1,7 @@
 ---
 title: Cómo desacoplé una integración de IA del proveedor
 description: Incorporé Structured Outputs a una plataforma de analítica empresarial y dejé las reglas de negocio en la aplicación. Así podía cambiar de proveedor sin modificar el flujo de consultas.
+outcome: Incorporé Structured Outputs y aislé los SDK en adaptadores. El producto pudo cambiar entre perfiles de IA aprobados manteniendo las reglas de consulta y validación en la aplicación.
 status: published
 tags:
   - IA aplicada

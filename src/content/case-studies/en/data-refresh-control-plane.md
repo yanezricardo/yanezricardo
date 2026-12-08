@@ -1,6 +1,7 @@
 ---
 title: Taking a Data Refresh Out of the API
 description: How I turned a manually run data loader into an asynchronous, auditable pipeline with transactional dispatch, ephemeral workers, and explicit recovery.
+outcome: I led the design of a workflow that let authorized users start and track a data refresh without engineering assistance. The API handled the request, and a separate worker ran the refresh.
 status: published
 tags:
   - Cloud Architecture

@@ -1,6 +1,7 @@
 ---
 title: Making an AI Integration Portable
 description: How I introduced structured LLM output into an enterprise analytics workflow without moving business rules into the model or coupling the application to one provider.
+outcome: I introduced structured LLM output and isolated provider SDKs in adapters. The product could switch between approved model profiles while keeping its query rules and validation in the application.
 status: published
 tags:
   - Applied AI
