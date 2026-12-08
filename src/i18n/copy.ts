@@ -4,7 +4,7 @@ export const copy = {
 			role: 'Lead Software Engineer · Software Architect',
 			title: 'Software Architect',
 			description:
-				'I design systems, make architecture decisions, lead engineering work, and still write code.',
+				'I design .NET systems and lead the modernization of enterprise platforms. I still write code and see changes through to production.',
 		},
 		navigation: {
 			home: 'Home',
@@ -19,6 +19,7 @@ export const copy = {
 		home: {
 			eyebrow: 'Software architecture / .NET / Engineering leadership',
 			featuredLinks: 'Featured links',
+			featuredCases: 'Selected case studies',
 			introTitle: 'What my role actually involves.',
 			intro: [
 				'On a typical week, I may review a design, trace a production failure, write C#, work through an integration contract, or help a team decide what not to build.',
@@ -134,7 +135,7 @@ export const copy = {
 			role: 'Lead Software Engineer · Arquitecto de software',
 			title: 'Arquitecto de software',
 			description:
-				'Diseño sistemas, tomo decisiones de arquitectura, lidero el trabajo técnico y sigo escribiendo código.',
+				'Diseño sistemas .NET y lidero la modernización de plataformas empresariales. Sigo escribiendo código y acompañando los cambios hasta producción.',
 		},
 		navigation: {
 			home: 'Inicio',
@@ -149,6 +150,7 @@ export const copy = {
 		home: {
 			eyebrow: 'Arquitectura de software / .NET / Liderazgo técnico',
 			featuredLinks: 'Enlaces destacados',
+			featuredCases: 'Casos de estudio destacados',
 			introTitle: 'Cómo trabajo',
 			intro: [
 				'En una semana normal puedo revisar un diseño, rastrear una falla en producción, escribir código en C#, definir un contrato de integración o ayudar al equipo a decidir qué podemos dejar fuera.',

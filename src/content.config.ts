@@ -7,6 +7,7 @@ const caseStudies = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		outcome: z.string().optional(),
 		date: z.coerce.date().optional(),
 		status: z.enum(['draft', 'published']).default('draft'),
 		tags: z.array(z.string()).default([]),
