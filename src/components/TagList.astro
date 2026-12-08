@@ -1,13 +1,17 @@
 ---
+import { copy } from '../i18n/copy';
+import type { Locale } from '../i18n/routing';
+
 interface Props {
 	tags: string[];
+	locale: Locale;
 }
 
-const { tags } = Astro.props;
+const { tags, locale } = Astro.props;
 ---
 
 {tags.length > 0 && (
-	<ul class="tag-list" aria-label="Topics">
+	<ul class="tag-list" aria-label={copy[locale].topics}>
 		{tags.map((tag) => (
 			<li>{tag}</li>
 		))}

@@ -1,19 +1,30 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { copy } from '../i18n/copy';
+import type { Locale } from '../i18n/routing';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { navigation } = copy[locale];
 const links = [
-	{ href: '/', label: 'Home' },
-	{ href: '/about/', label: 'About' },
-	{ href: '/work/', label: 'Work' },
-	{ href: '/case-studies/', label: 'Case studies' },
-	{ href: '/labs/', label: 'Labs' },
+	{ path: '/', label: navigation.home },
+	{ path: '/about/', label: navigation.about },
+	{ path: '/work/', label: navigation.work },
+	{ path: '/case-studies/', label: navigation.caseStudies },
+	{ path: '/labs/', label: navigation.labs },
 ];
 
 const currentPath = Astro.url.pathname;
 ---
 
-<nav aria-label="Primary navigation">
+<nav class="primary-navigation" aria-label={navigation.primary}>
 	<ul class="nav-list">
-		{links.map(({ href, label }) => {
-			const isCurrent = href === '/' ? currentPath === href : currentPath.startsWith(href);
+		{links.map(({ path, label }) => {
+			const href = getRelativeLocaleUrl(locale, path);
+			const isCurrent = path === '/' ? currentPath === href : currentPath.startsWith(href);
 
 			return (
 				<li>

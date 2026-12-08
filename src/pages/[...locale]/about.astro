@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { copy } from '../../i18n/copy';
+import { getLocalePaths, type Locale } from '../../i18n/routing';
+
+export const getStaticPaths = getLocalePaths;
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { about, navigation } = copy[locale];
+---
+
+<BaseLayout locale={locale} title={navigation.about} description={about.description}>
+	<section class="page-section">
+		<div class="container">
+			<p class="eyebrow">{navigation.about}</p>
+			<h1>{about.heading}</h1>
+			<p class="lede">{about.intro}</p>
+		</div>
+	</section>
+
+	<section class="page-section" aria-labelledby="path-title">
+		<div class="container">
+			<h2 id="path-title">{about.pathTitle}</h2>
+			<ol class="career-path">
+				{about.career.map((role) => (
+					<li>
+						<span>{role}</span>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="page-section" aria-labelledby="practice-title">
+		<div class="container two-column">
+			<div>
+				<p class="eyebrow">{about.practice.label}</p>
+				<h2 id="practice-title">{about.practice.title}</h2>
+			</div>
+			<div class="content">
+				{about.practice.paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="page-section" aria-labelledby="background-title">
+		<div class="container two-column">
+			<div>
+				<p class="eyebrow">{about.background.label}</p>
+				<h2 id="background-title">{about.background.title}</h2>
+			</div>
+			<div class="content">
+				{about.background.paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	h1 {
+		max-width: 13ch;
+	}
+
+	.career-path {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: career;
+	}
+
+	.career-path li {
+		position: relative;
+		padding: 3rem 1.25rem 0 0;
+		border-top: 1px solid var(--line);
+		counter-increment: career;
+	}
+
+	.career-path li::before {
+		position: absolute;
+		top: -0.65rem;
+		left: 0;
+		padding-right: 0.75rem;
+		background: var(--background);
+		color: var(--accent);
+		content: '0' counter(career);
+		font-family: 'SFMono-Regular', Consolas, monospace;
+		font-size: 0.8rem;
+	}
+
+	.career-path span {
+		display: block;
+		max-width: 12rem;
+		font-weight: 620;
+		line-height: 1.35;
+	}
+
+	.two-column {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(3rem, 8vw, 8rem);
+	}
+
+	@media (max-width: 44rem) {
+		.career-path {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.two-column {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
